@@ -86,12 +86,11 @@ def generate_vehicle_route(vehicle_id, nodes, distance_matrix, adjusted_distance
         'distance': total_distance,
         'score': total_score
     }
-
     return vehicle_route
 
 # paramètre d'instanciation du graph
-N = 50
-seed = 49
+N = 80
+seed = 68
 nodes, distance_matrix, adjusted_distance_matrix = generate_top_instance(N, seed=seed)
 
 # paramètre d'instanciation du TOP
@@ -114,9 +113,12 @@ for vehicle in vehicle_routes:
 
 unvisited_nodes = set(range(N)) - visited_nodes
 
+score_total = 0
 for vehicle in vehicle_routes:
     route_ids = [nodes[i]['id'] for i in vehicle['route']]
     print(f"Véhicule {vehicle['vehicle_id']} route: {route_ids}, Distance: {vehicle['distance']:.2f}, Score: {vehicle['score']}")
+    score_total += vehicle['score']
+print(f"Score Total: {score_total}")
 
 # visualisation matplotlib
 x_coords = [node['x'] for node in nodes]
